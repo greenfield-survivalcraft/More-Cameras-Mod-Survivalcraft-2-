@@ -1,0 +1,28 @@
+name: Build SCMOD
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Build DLL
+        run: dotnet build -c Release
+      - name: Package SCMOD
+        run: |
+          mkdir -p mod_out
+          cp bin/Release/net10.0/MoreCamerasMod.dll mod_out/
+          cp modinfo.json mod_out/
+          cd mod_out && zip -r ../MoreCamerasMod.scmod .
+      - name: Upload SCMOD Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MoreCamerasMod-scmod
+          path: MoreCamerasMod.scmod

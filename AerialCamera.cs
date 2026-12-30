@@ -19,7 +19,7 @@ namespace Game {
 
         public override bool IsEntityControlEnabled => false;
 
-        public FlyCamera(GameWidget gameWidget) : base(gameWidget) { }
+        public AerialCamera(GameWidget gameWidget) : base(gameWidget) { }
 
         public override void Activate(Camera previousCamera) {
             m_position = previousCamera.ViewPosition;
